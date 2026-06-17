@@ -1,64 +1,150 @@
 import Image from "next/image";
+import Link from "next/link";
+import ParallaxImage from "@/components/ParallaxImage";
+
+const buttonClass =
+  "inline-flex h-[44px] w-[112px] items-center justify-center rounded-full bg-white px-3 text-[14px] font-bold text-black transition-transform duration-300 hover:-translate-y-0.5 hover:bg-zinc-100 xl:h-[67px] xl:w-[150px] xl:px-4 xl:text-[20px]";
+
+const workCards = [
+  {
+    title: "amio",
+    href: "/amio",
+    image: "/projects/amio-cover.png",
+    alt: "Amio case cover",
+  },
+  {
+    title: "sportcast",
+    href: "/sportcast",
+    image: "/projects/sportcast-cover.png",
+    alt: "Sportcast case cover",
+  },
+  {
+    title: "qube.trade",
+    href: "/qube-trade",
+    image: "/projects/tinder-cover.png",
+    alt: "Qube.trade case cover",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div
+      className="min-h-screen w-full min-w-0 overflow-x-hidden bg-black text-white"
+      style={{ fontFamily: "'Ysabeau Infant', serif" }}
+    >
+      <main className="page-container mt-[20px] mb-[56px] flex min-w-0 flex-col gap-[44px] overflow-x-hidden xl:mt-[50px] xl:mb-[122px] xl:gap-[100px]">
+        <section
+          className="relative h-[520px] max-w-full overflow-visible rounded-[28px] border border-[#464646] bg-black p-[14px] xl:h-[1030px] xl:rounded-[50px] xl:p-[30px]"
+          style={{
+            zIndex: 10,
+            position: "relative",
+          }}
+        >
+          <div className="pointer-events-none absolute inset-0 rounded-[28px] bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.07),transparent_50%)] xl:rounded-[50px]" />
+          <div className="relative z-10 flex h-full flex-col">
+            <div className="flex items-center justify-between">
+              <a
+                className={buttonClass}
+                href="https://www.linkedin.com/in/tёma-barinov/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Linkedin
+              </a>
+              <a className={buttonClass} href="mailto:barinovtem@gmail.com">
+                Contact
+              </a>
+            </div>
+
+            <div className="flex flex-1 items-center justify-center px-4 text-center">
+              <h1 className="max-w-full text-[38px] uppercase leading-[42px] tracking-[0.02em] text-zinc-100 xl:text-[80px] xl:leading-[80px]">
+                Designer with a strong focus on fintech products
+              </h1>
+            </div>
+          </div>
+
+          <div className="pointer-events-none absolute bottom-[-1px] left-1/2 z-20 h-[3px] w-[86px] -translate-x-1/2 bg-black" />
+          <div className="pointer-events-none absolute bottom-[-20px] left-1/2 z-30 h-[20px] w-[86px] -translate-x-1/2">
+            <svg
+              width="86"
+              height="20"
+              viewBox="0 0 86 20"
+              fill="none"
+              aria-hidden="true"
+              className="absolute left-0 top-0"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+              <path
+                d="M1 1C19 1 25 17 43 17C61 17 67 1 85 1"
+                stroke="#464646"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+          <div className="pointer-events-none absolute bottom-[-3px] left-1/2 z-40 h-[17px] w-[30px] -translate-x-1/2">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/icons/hero-chevron.svg"
+              alt=""
+              width={30}
+              height={17}
+              className="block"
+              aria-hidden="true"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+        </section>
+
+        <section className="max-w-full overflow-hidden rounded-[28px] bg-white p-[16px] text-black xl:rounded-[50px] xl:p-[50px]">
+          <div className="grid h-full min-w-0 grid-cols-1 gap-[16px] xl:grid-cols-2 xl:grid-rows-2 xl:gap-[50px]">
+            <div className="flex h-[180px] items-center justify-center rounded-[28px] bg-transparent p-3 xl:h-[440px] xl:rounded-[50px]">
+              <h2 className="max-w-full text-center text-[42px] uppercase leading-[1] tracking-[0.02em] xl:text-[80px]">
+                Selected works
+              </h2>
+            </div>
+
+            {workCards.map((card, index) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="group relative h-[220px] max-w-full overflow-hidden rounded-[24px] bg-zinc-200 xl:h-[440px] xl:rounded-[50px]"
+              >
+                <ParallaxImage
+                  src={card.image}
+                  alt={card.alt}
+                  priority={index < 2}
+                  sizes="(max-width: 768px) 46vw, (max-width: 1200px) 40vw, 620px"
+                  className="h-full"
+                  speed={0.06}
+                  range={45}
+                  scale={1.06}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="flex h-[520px] max-w-full flex-col items-center overflow-hidden rounded-[28px] border border-[#464646] bg-black xl:h-[1030px] xl:rounded-[50px]"
+        >
+          <div className="mt-[220px] text-center xl:mt-[467px]">
+            <h3 className="max-w-full text-[38px] uppercase leading-[1.03] tracking-[0.02em] text-zinc-100 xl:text-[80px]">
+              Let&apos;s build together
+            </h3>
+          </div>
+          <div className="mt-[48px] flex items-center justify-center gap-[16px] xl:mt-[90px] xl:gap-[50px]">
+            <a className={buttonClass} href="mailto:barinovtem@gmail.com">
+              Contact
+            </a>
+            <a
+              className={buttonClass}
+              href="https://www.linkedin.com/in/tёma-barinov/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Linkedin
+            </a>
+          </div>
+        </section>
       </main>
     </div>
   );
