@@ -58,7 +58,7 @@ export default function Home() {
 
             <div className="flex flex-1 items-center justify-center px-4 text-center">
               <h1 className="max-w-full text-[38px] uppercase leading-[42px] tracking-[0.02em] text-zinc-100 xl:text-[80px] xl:leading-[80px]">
-                Designer with a strong focus on fintech products
+                I'm Designer with a strong focus on fintech products
               </h1>
             </div>
           </div>
